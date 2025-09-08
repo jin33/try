@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>p5.js入門：ステップバイステップで学ぶインタラクティブプログラミング</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            min-height: 100vh;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin: 30px 0 15px 0;
+            padding: 10px;
+            background: linear-gradient(90deg, #f8f9fa, #e9ecef);
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+        
+        h3 {
+            color: #5a6c7d;
+            margin: 20px 0 10px 0;
+        }
+        
+        .intro {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 1px solid #dee2e6;
+        }
+        
+        .editor-link {
+            display: inline-block;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 25px;
+            margin: 10px 0;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .editor-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .step {
+            background: white;
+            margin: 20px 0;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .step:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .timestamp {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .code-container {
+            position: relative;
+            margin: 15px 0;
+            background: #2d3748;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .code-header {
+            background: linear-gradient(90deg, #4a5568, #2d3748);
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .language-label {
+            color: #a0aec0;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .copy-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+        
+        .copy-btn:hover {
+            background: linear-gradient(45deg, #5a67d8, #6b46c1);
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .copy-btn.copied {
+            background: linear-gradient(45deg, #48bb78, #38a169);
+        }
+        
+        pre {
+            margin: 0;
+            padding: 20px;
+            background: #2d3748;
+            color: #f7fafc;
+            overflow-x: auto;
+            font-family: 'Courier New', Consolas, 'Liberation Mono', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        code {
+            background: #2d3748;
+            color: #f7fafc;
+            padding: 0;
+            border-radius: 0;
+        }
+        
+        /* Syntax highlighting */
+        .keyword { color: #f56565; font-weight: bold; }
+        .function { color: #63b3ed; }
+        .number { color: #fbb6ce; }
+        .string { color: #9ae6b4; }
+        .comment { color: #a0aec0; font-style: italic; }
+        .variable { color: #faf089; }
+        
+        .explanation {
+            background: #f0f8ff;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            border-radius: 0 10px 10px 0;
+            margin: 15px 0;
+        }
+        
+        .changes {
+            background: #fff5f5;
+            padding: 20px;
+            border-left: 4px solid #f56565;
+            border-radius: 0 10px 10px 0;
+            margin: 15px 0;
+        }
+        
+        .function-info {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            margin: 15px 0;
+        }
+        
+        .function-info strong {
+            color: #667eea;
+        }
+        
+        ul {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        .summary {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border: 1px solid #dee2e6;
+        }
+        
+        .links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .links a {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+        }
+        
+        .links a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #48bb78, #38a169);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(72, 187, 120, 0.3);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            font-weight: bold;
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .step {
+                padding: 15px;
+            }
+            
+            pre {
+                font-size: 12px;
+                padding: 15px;
+            }
+            
+            .links {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>p5.js入門：ステップバイステップで学ぶインタラクティブプログラミング</h1>
+        
+        <div class="intro">
+            <p>p5.jsを使って、段階的にプログラミングの基礎から高度なアニメーションまでを詳細に学んでいきましょう。</p>
+            <a href="https://editor.p5js.org/" target="_blank" class="editor-link">p5.js Web Editor</a>
+        </div>
+
+        <div class="step">
+            <h2>ステップ1: 最初の基本キャンバス</h2>
+            <div class="timestamp">3分20秒</div>
+            <p>まずは、シンプルなキャンバスを作成します。</p>
+            
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="language-label">JavaScript</span>
+                    <button class="copy-btn" onclick="copyCode(this)">コピー</button>
+                </div>
+                <pre><code><span class="keyword">function</span> <span class="function">setup</span>() {
+  <span class="function">createCanvas</span>(<span class="number">400</span>, <span class="number">400</span>);
+}
+
+<span class="keyword">function</span> <span class="function">draw</span>() {
+  <span class="function">background</span>(<span class="number">220</span>);
+}</code></pre>
+            </div>
+            
+            <div class="explanation">
+                <strong>解説:</strong>
+                <ul>
+                    <li><code>setup()</code>関数は最初に1回だけ実行される</li>
+                    <li><code>createCanvas(400, 400)</code>で400×400ピクセルのキャンバスを作成</li>
+                    <li><code>draw()</code>関数は継続的にループして実行される</li>
+                    <li><code>background(220)</code>でグレーの背景を設定</li>
+                </ul>
+            </div>
+            
+            <div class="function-info">
+                <strong>関数:</strong><br>
+                <code>createCanvas(たて, よこ)</code><br>
+                <code>background(濃さ)</code> 0-255の数値を設定
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>ステップ2: 静的な円の描画</h2>
+            <div class="timestamp">4分02秒</div>
+            <p>キャンバスに固定位置の円を描画します。</p>
+            
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="language-label">JavaScript</span>
+                    <button class="copy-btn" onclick="copyCode(this)">コピー</button>
+                </div>
+                <pre><code><span class="keyword">function</span> <span class="function">setup</span>() {
+  <span class="function">createCanvas</span>(<span class="number">400</span>, <span class="number">400</span>);
+}
+
+<span class="keyword">function</span> <span class="function">draw</span>() {
+  <span class="function">background</span>(<span class="number">220</span>);
+  <span class="function">circle</span>(<span class="number">100</span>, <span class="number">50</span>, <span class="number">50</span>);
+}</code></pre>
+            </div>
+            
+            <div class="changes">
+                <strong>変更点:</strong>
+                <ul>
+                    <li><code>circle(100, 50, 50)</code>を追加</li>
+                    <li>x座標100、y座標50の位置に直径50の円を描画</li>
+                </ul>
+            </div>
+            
+            <div class="function-info">
+                <strong>関数:</strong><br>
+                <code>createCanvas(たて, よこ)</code><br>
+                <code>circle(x座標, y座標, 直径)</code>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>ステップ3: マウス座標による動的描画</h2>
+            <div class="timestamp">4分43秒</div>
+            <p>マウスの位置に追従する円を作成します。</p>
+            
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="language-label">JavaScript</span>
+                    <button class="copy-btn" onclick="copyCode(this)">コピー</button>
+                </div>
+                <pre><code><span class="keyword">function</span> <span class="function">setup</span>() {
+  <span class="function">createCanvas</span>(<span class="number">400</span>, <span class="number">400</span>);
+}
+
+<span class="keyword">function</span> <span class="function">draw</span>() {
+  <span class="function">background</span>(<span class="number">220</span>);
+  <span class="function">circle</span>(<span class="variable">mouseX</span>, <span class="variable">mouseY</span>, <span class="number">50</span>);
+}</code></pre>
+            </div>
+            
+            <div class="changes">
+                <strong>変更点:</strong>
+                <ul>
+                    <li><code>circle(100, 50, 50)</code>を<code>circle(mouseX, mouseY, 50)</code>に変更</li>
+                    <li><code>mouseX</code>と<code>mouseY</code>でマウスカーソルの座標を取得</li>
+                    <li>円がリアルタイムでマウスに追従する</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>ステップ4: backgroundを消して軌跡を残す</h2>
+            <div class="timestamp">5分08秒</div>
+            <p>背景描画をコメントアウトして軌跡を残します。</p>
+            
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="language-label">JavaScript</span>
+                    <button class="copy-btn" onclick="copyCode(this)">コピー</button>
+                </div>
+                <pre><code><span class="keyword">function</span> <span class="function">setup</span>() {
+  <span class="function">createCanvas</span>(<span class="number">400</span>, <span class="number">400</span>);
+}
+
+<span class="keyword">function</span> <span class="function">draw</span>() {
+  <span class="comment">//background(220);</span>
+  <span class="function">circle</span>(<span class="variable">mouseX</span>, <span class="variable">mouseY</span>, <span class="number">200</span>);
+}</code></pre>
+            </div>
+            
+            <div class="changes">
+                <strong>変更点:</strong>
+                <ul>
+                    <li><code>background(220)</code>をコメントアウト</li>
+                    <li>円のサイズを50から200に拡大</li>
+                    <li>背景で上書きの再描画がされないため、円の軌跡が残存する</li>
+                    <li>1/60秒ごとに円が描画されている</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>ステップ5: 色の追加とランダムサイズ</h2>
+            <div class="timestamp">6分20秒</div>
+            <p>赤色とランダムサイズを適用します。</p>
+            
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="language-label">JavaScript</span>
+                    <button class="copy-btn" onclick="copyCode(this)">コピー</button>
+                </div>
+                <pre><code><span class="keyword">function</span> <span class="function">setup</span>() {
+  <span class="function">createCanvas</span>(<span class="number">400</span>, <span class="number">400</span>);
+}
+
+<span class="keyword">function</span> <span class="function">draw</span>() {
+  <span class="comment">// background(220);</span>
+  <span class="function">fill</span>(<span class="number">255</span>, <span class="number">0</span>, <span class="number">0</span>);
+  <span class="function">circle</span>(<span class="variable">mouseX</span>, <span class="variable">mouseY</span>, <span class="function">random</span>(<span class="number">0</span>, <span class="number">50</span>));
+}</code></pre>
+            </div>
+            
+            <div class="changes">
+                <strong>変更点:</strong>
+                <ul>
+                    <li><code>fill(255, 0, 0)</code>を追加：RGB値で赤色を設定</li>
+                    <li>円のサイズを<code>random(0, 50)</code>に変更：0から50のランダムな直径</li>
+                    <li>より動的で不規則な表現が可能</li>
+                </ul>
+            </div>
+            
+            <div class="function-info">
+                <strong>関数:</strong><br>
+                <code>fill(赤,緑,青)</code>　それぞれ0から255の数値
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>ステップ6: より複雑なカラフル描画</h2>
+            <div class="timestamp">7分40秒</div>
+            <p>RGB全ての値をランダム化し、複数の色で描画します。</p>
+            
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="language-label">JavaScript</span>
+                    <button class="copy-btn" onclick="copyCode(this)">コピー</button>
+                </div>
+                <pre><code><span class="keyword">function</span> <span class="function">setup</span>() {
+  <span class="function">createCanvas</span>(<span class="number">400</span>, <span class="number">400</span>);
+}
+
+<span class="keyword">function</span> <span class="function">draw</span>() {
+  <span class="comment">// background(220);</span>
+  <span class="function">fill</span>(<span class="function">random</span>(<span class="number">0</span>, <span class="number">255</span>), <span class="function">random</span>(<span class="number">0</span>, <span class="number">255</span>), <span class="function">random</span>(<span class="number">0</span>, <span class="number">255</span>));
+  <span class="function">circle</span>(<span class="variable">mouseX</span>, <span class="variable">mouseY</span>, <span class="function">random</span>(<span class="number">0</span>, <span class="number">50</span>));
+}</code></pre>
+            </div>
+            
+            <div class="changes">
+                <strong>変更点:</strong>
+                <ul>
+                    <li><code>fill(255, 0, 0)</code>を<code>fill(random(0, 255), random(0, 255), random(0, 255))</code>に変更</li>
+                    <li>R、G、Bそれぞれが0-255の範囲でランダムに設定される</li>
+                    <li>毎フレーム異なる色で円が描画される</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>ステップ7: 色を一部固定</h2>
+            <div class="timestamp">8分01秒</div>
+            <p>緑と青を200で固定したランダムな色で描画</p>
+            
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="language-label">JavaScript</span>
+                    <button class="copy-btn" onclick="copyCode(this)">コピー</button>
+                </div>
+                <pre><code><span class="keyword">function</span> <span class="function">setup</span>() {
+  <span class="function">createCanvas</span>(<span class="number">400</span>, <span class="number">400</span>);
+}
+
+<span class="keyword">function</span> <span class="function">draw</span>() {
+  <span class="comment">// background(220);</span>
+  <span class="function">fill</span>(<span class="function">random</span>(<span class="number">0</span>, <span class="number">255</span>), <span class="number">200</span>, <span class="number">200</span>);
+  <span class="function">circle</span>(<span class="variable">mouseX</span>, <span class="variable">mouseY</span>, <span class="function">random</span>(<span class="number">0</span>, <span class="number">50</span>));
+}</code></pre>
+            </div>
+            
+            <div class="changes">
+                <strong>変更点:</strong>
+                <ul>
+                    <li><code>fill(random(0, 255), random(0, 255), random(0, 255))</code>を<code>fill(random(0, 255), 200, 200)</code>に変更</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>ステップ8: 変数を使ったY座標の自動増加アニメーション</h2>
+            <div class="timestamp">8分09秒</div>
+            <p>y座標を自動的に増加させて垂直移動を作成します。</p>
+            
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="language-label">JavaScript</span>
+                    <button class="copy-btn" onclick="copyCode(this)">コピー</button>
+                </div>
+                <pre><code><span class="keyword">let</span> <span class="variable">x</span> = <span class="number">200</span>;
+<span class="keyword">let</span> <span class="variable">y</span> = <span class="number">0</span>;
+
+<span class="keyword">function</span> <span class="function">setup</span>() {
+  <span class="function">createCanvas</span>(<span class="number">400</span>, <span class="number">400</span>);
+}
+
+<span class="keyword">function</span> <span class="function">draw</span>() {
+  <span class="variable">y</span> = <span class="variable">y</span> + <span class="number">3</span>;
+  <span class="comment">// background(220);</span>
+  <span class="function">fill</span>(<span class="function">random</span>(<span class="number">0</span>, <span class="number">255</span>), <span class="number">200</span>, <span class="number">200</span>);
+  <span class="function">circle</span>(<span class="variable">x</span>, <span class="variable">y</span>, <span class="function">random</span>(<span class="number">0</span>, <span class="number">50</span>));
+}</code></pre>
+            </div>
+            
+            <div class="changes">
+                <strong>変更点:</strong>
+                <ul>
+                    <li><code>let x = 200;</code>と<code>let y = 0;</code>で変数を宣言</li>
+                    <li>マウス座標の代わりに変数x, yを使用</li>
+                    <li><code>y = y + 3;</code>を追加</li>
+                    <li>毎フレームy座標が3ずつ増加</li>
+                    <li>円が上から下に向かって移動する縦のライン描画</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>ステップ9: 画面端での座標リセット</h2>
+            <div class="timestamp">9分45秒</div>
+            <p>y座標が画面端に達したらリセットする機能を追加します。</p>
+            
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="language-label">JavaScript</span>
+                    <button class="copy-btn" onclick="copyCode(this)">コピー</button>
+                </div>
+                <pre><code><span class="keyword">let</span> <span class="variable">x</span> = <span class="number">200</span>;
+<span class="keyword">let</span> <span class="variable">y</span> = <span class="number">0</span>;
+
+<span class="keyword">function</span> <span class="function">setup</span>() {
+  <span class="function">createCanvas</span>(<span class="number">400</span>, <span class="number">400</span>);
+}
+
+<span class="keyword">function</span> <span class="function">draw</span>() {
+  <span class="variable">y</span> = <span class="variable">y</span> + <span class="number">3</span>;
+  <span class="keyword">if</span>(<span class="variable">y</span> > <span class="number">400</span>){
+    <span class="variable">y</span> = <span class="number">0</span>;
+  }
+  <span class="comment">// background(220);</span>
+  <span class="function">fill</span>(<span class="function">random</span>(<span class="number">0</span>, <span class="number">255</span>), <span class="number">200</span>, <span class="number">200</span>);
+  <span class="function">circle</span>(<span class="variable">x</span>, <span class="variable">y</span>, <span class="function">random</span>(<span class="number">0</span>, <span class="number">50</span>));
+}</code></pre>
+            </div>
+            
+            <div class="changes">
+                <strong>変更点:</strong>
+                <ul>
+                    <li><code>if(y > 400){ y = 0; }</code>の条件文を追加</li>
+                    <li>y座標が400（キャンバスの高さ）を超えたら0にリセット</li>
+                    <li>連続的な垂直ループアニメーションが実現</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>ステップ10: 背景の透明度調整によるフェード効果</h2>
+            <div class="timestamp">10分32秒</div>
+            <p>背景に透明度を追加してフェード効果を実装します。</p>
+            
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="language-label">JavaScript</span>
+                    <button class="copy-btn" onclick="copyCode(this)">コピー</button>
+                </div>
+                <pre><code><span class="keyword">let</span> <span class="variable">x</span> = <span class="number">200</span>;
+<span class="keyword">let</span> <span class="variable">y</span> = <span class="number">0</span>;
+
+<span class="keyword">function</span> <span class="function">setup</span>() {
+  <span class="function">createCanvas</span>(<span class="number">400</span>, <span class="number">400</span>);
+}
+
+<span class="keyword">function</span> <span class="function">draw</span>() {
+  <span class="variable">y</span> = <span class="variable">y</span> + <span class="number">3</span>;
+  <span class="keyword">if</span>(<span class="variable">y</span> > <span class="number">400</span>){
+    <span class="variable">y</span> = <span class="number">0</span>;
+  }
+  <span class="function">background</span>(<span class="number">220</span>, <span class="number">220</span>, <span class="number">220</span>, <span class="number">20</span>);
+  <span class="function">fill</span>(<span class="function">random</span>(<span class="number">0</span>, <span class="number">255</span>), <span class="number">200</span>, <span class="number">200</span>);
+  <span class="function">circle</span>(<span class="variable">x</span>, <span class="variable">y</span>, <span class="function">random</span>(<span class="number">0</span>, <span class="number">50</span>));
+}</code></pre>
+            </div>
+            
+            <div class="changes">
+                <strong>変更点:</strong>
+                <ul>
+                    <li><code>background(220);</code>を<code>background(220, 220, 220, 20);</code>に変更</li>
+                    <li>4番目のパラメータ（20）は透明度（アルファ値）を表す</li>
+                    <li>背景が完全に消去されず、徐々にフェードアウトする効果</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>ステップ11: 黒背景への変更</h2>
+            <div class="timestamp">10分51秒</div>
+            <p>より印象的な視覚効果のため背景を黒に変更します。</p>
+            
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="language-label">JavaScript</span>
+                    <button class="copy-btn" onclick="copyCode(this)">コピー</button>
+                </div>
+                <pre><code><span class="keyword">let</span> <span class="variable">x</span> = <span class="number">200</span>;
+<span class="keyword">let</span> <span class="variable">y</span> = <span class="number">0</span>;
+
+<span class="keyword">function</span> <span class="function">setup</span>() {
+  <span class="function">createCanvas</span>(<span class="number">400</span>, <span class="number">400</span>);
+}
+
+<span class="keyword">function</span> <span class="function">draw</span>() {
+  <span class="variable">y</span> = <span class="variable">y</span> + <span class="number">3</span>;
+  <span class="keyword">if</span>(<span class="variable">y</span> > <span class="number">400</span>){
+    <span class="variable">y</span> = <span class="number">0</span>;
+  }
+  <span class="function">background</span>(<span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">10</span>);
+  <span class="function">fill</span>(<span class="function">random</span>(<span class="number">0</span>, <span class="number">255</span>), <span class="number">200</span>, <span class="number">200</span>);
+  <span class="function">circle</span>(<span class="variable">x</span>, <span class="variable">y</span>, <span class="function">random</span>(<span class="number">0</span>, <span class="number">50</span>));
+}</code></pre>
+            </div>
+            
+            <div class="changes">
+                <strong>変更点:</strong>
+                <ul>
+                    <li><code>background(220, 220, 220, 20);</code>を<code>background(0, 0, 0, 10);</code>に変更</li>
+                    <li>RGB値(0, 0, 0)で黒背景</li>
+                    <li>アルファ値を10に減らしてより長い軌跡効果</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>ステップ12: 複数列描画の準備　変数Xを配列で拡張</h2>
+            <div class="timestamp">11分05秒</div>
+            <p>x座標を配列にして複数の垂直ラインを同時描画します。</p>
+            
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="language-label">JavaScript</span>
+                    <button class="copy-btn" onclick="copyCode(this)">コピー</button>
+                </div>
+                <pre><code><span class="keyword">let</span> <span class="variable">x</span> = [<span class="number">100</span>, <span class="number">200</span>, <span class="number">300</span>];
+<span class="keyword">let</span> <span class="variable">y</span> = <span class="number">0</span>;
+
+<span class="keyword">function</span> <span class="function">setup</span>() {
+  <span class="function">createCanvas</span>(<span class="number">400</span>, <span class="number">400</span>);
+}
+
+<span class="keyword">function</span> <span class="function">draw</span>() {
+  <span class="variable">y</span> = <span class="variable">y</span> + <span class="number">3</span>;
+  <span class="keyword">if</span>(<span class="variable">y</span> > <span class="number">400</span>){
+    <span class="variable">y</span> = <span class="number">0</span>;
+  }
+  <span class="function">background</span>(<span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">10</span>);
+  <span class="function">fill</span>(<span class="function">random</span>(<span class="number">0</span>, <span class="number">255</span>), <span class="number">200</span>, <span class="number">200</span>);
+  <span class="function">circle</span>(<span class="variable">x</span>[<span class="number">0</span>], <span class="variable">y</span>, <span class="function">random</span>(<span class="number">0</span>, <span class="number">50</span>));
+}</code></pre>
+            </div>
+            
+            <div class="changes">
+                <strong>変更点:</strong>
+                <ul>
+                    <li><code>let x = 200;</code>を<code>let x = [100, 200, 300];</code>に変更（配列化）</li>
+                    <li><code>circle(x, y, random(0, 50));</code>を<code>circle(x[0], y, random(0, 50));</code>に変更</li>
+                    <li>配列の最初の要素（100）のみを使用</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>ステップ13-1: 配列による複数円の同時描画</h2>
+            <div class="timestamp">11分40秒</div>
+            <p>手動で配列のすべての要素を使用します。</p>
+            
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="language-label">JavaScript</span>
+                    <button class="copy-btn" onclick="copyCode(this)">コピー</button>
+                </div>
+                <pre><code><span class="keyword">let</span> <span class="variable">x</span> = [<span class="number">100</span>, <span class="number">200</span>, <span class="number">300</span>];
+<span class="keyword">let</span> <span class="variable">y</span> = <span class="number">0</span>;
+
+<span class="keyword">function</span> <span class="function">setup</span>() {
+  <span class="function">createCanvas</span>(<span class="number">400</span>, <span class="number">400</span>);
+}
+
+<span class="keyword">function</span> <span class="function">draw</span>() {
+  <span class="variable">y</span> = <span class="variable">y</span> + <span class="number">3</span>;
+  <span class="keyword">if</span>(<span class="variable">y</span> > <span class="number">400</span>){
+    <span class="variable">y</span> = <span class="number">0</span>;
+  }
+  <span class="function">background</span>(<span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">10</span>);
+  <span class="function">fill</span>(<span class="function">random</span>(<span class="number">0</span>, <span class="number">255</span>), <span class="number">200</span>, <span class="number">200</span>);
+  <span class="function">circle</span>(<span class="variable">x</span>[<span class="number">0</span>], <span class="variable">y</span> , <span class="function">random</span>(<span class="number">0</span>,<span class="number">50</span>));
+  <span class="function">circle</span>(<span class="variable">x</span>[<span class="number">1</span>], <span class="variable">y</span> , <span class="function">random</span>(<span class="number">0</span>,<span class="number">50</span>));
+  <span class="function">circle</span>(<span class="variable">x</span>[<span class="number">2</span>], <span class="variable">y</span> , <span class="function">random</span>(<span class="number">0</span>,<span class="number">50</span>));
+}</code></pre>
+            </div>
+            
+            <div class="changes">
+                <strong>変更点:</strong>
+                <ul>
+                    <li><code>circle(x[1], y , random(0,50));</code> <code>circle(x[2], y , random(0,50));</code>を追加</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>ステップ13-2: forループによる複数円の同時描画</h2>
+            <div class="timestamp">12分14秒</div>
+            <p>forループで配列のすべての要素を使用します。</p>
+            
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="language-label">JavaScript</span>
+                    <button class="copy-btn" onclick="copyCode(this)">コピー</button>
+                </div>
+                <pre><code><span class="keyword">let</span> <span class="variable">x</span> = [<span class="number">100</span>, <span class="number">200</span>, <span class="number">300</span>];
+<span class="keyword">let</span> <span class="variable">y</span> = <span class="number">0</span>;
+
+<span class="keyword">function</span> <span class="function">setup</span>() {
+  <span class="function">createCanvas</span>(<span class="number">400</span>, <span class="number">400</span>);
+}
+
+<span class="keyword">function</span> <span class="function">draw</span>() {
+  <span class="variable">y</span> = <span class="variable">y</span> + <span class="number">3</span>;
+  <span class="keyword">if</span>(<span class="variable">y</span> > <span class="number">400</span>){
+    <span class="variable">y</span> = <span class="number">0</span>;
+  }
+  <span class="function">background</span>(<span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">10</span>);
+  <span class="function">fill</span>(<span class="function">random</span>(<span class="number">0</span>, <span class="number">255</span>), <span class="number">200</span>, <span class="number">200</span>);
+  <span class="keyword">for</span>(<span class="keyword">let</span> <span class="variable">i</span>=<span class="number">0</span>; <span class="variable">i</span>&lt;<span class="number">3</span>; <span class="variable">i</span>++){
+    <span class="function">circle</span>(<span class="variable">x</span>[<span class="variable">i</span>], <span class="variable">y</span>, <span class="function">random</span>(<span class="number">0</span>, <span class="number">50</span>));
+  }
+}</code></pre>
+            </div>
+            
+            <div class="changes">
+                <strong>変更点:</strong>
+                <ul>
+                    <li><code>circle(x[0], y, random(0, 50));</code> <code>circle(x[1], y, random(0, 50));</code> <code>circle(x[2], y, random(0, 50));</code>を削除</li>
+                    <li><code>for(let i=0; i&lt;3; i++){ circle(x[i], y, random(0, 50)); }</code>を追加</li>
+                    <li>3つの異なるx座標（100, 200, 300）で同時に円を描画</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>ステップ14: より多くの列による密度向上</h2>
+            <div class="timestamp">13分05秒</div>
+            <p>配列を拡張して9列のアニメーションを作成します。</p>
+            
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="language-label">JavaScript</span>
+                    <button class="copy-btn" onclick="copyCode(this)">コピー</button>
+                </div>
+                <pre><code><span class="keyword">let</span> <span class="variable">x</span> = [<span class="number">0</span>, <span class="number">50</span>, <span class="number">100</span>, <span class="number">150</span>, <span class="number">200</span>, <span class="number">250</span>, <span class="number">300</span>, <span class="number">350</span>, <span class="number">400</span>];
+<span class="keyword">let</span> <span class="variable">y</span> = <span class="number">200</span>;
+
+<span class="keyword">function</span> <span class="function">setup</span>() {
+  <span class="function">createCanvas</span>(<span class="number">400</span>, <span class="number">400</span>);
+}
+
+<span class="keyword">function</span> <span class="function">draw</span>() {
+  <span class="variable">y</span> = <span class="variable">y</span> + <span class="function">random</span>(-<span class="number">10</span>, <span class="number">10</span>);
+  <span class="keyword">if</span>(<span class="variable">y</span> > <span class="number">400</span>){
+    <span class="variable">y</span> = <span class="number">0</span>;
+  }
+  <span class="comment">//background(255, 10);</span>
+  <span class="function">fill</span>(<span class="function">random</span>(<span class="number">0</span>, <span class="number">255</span>), <span class="function">random</span>(<span class="number">0</span>, <span class="number">255</span>), <span class="function">random</span>(<span class="number">0</span>, <span class="number">255</span>));
+  <span class="comment">// circle(mouseX, mouseY, random(0, 50));</span>
+  <span class="keyword">for</span>(<span class="keyword">let</span> <span class="variable">i</span>=<span class="number">0</span>; <span class="variable">i</span>&lt;<span class="number">10</span>; <span class="variable">i</span>++){
+    <span class="function">circle</span>(<span class="variable">x</span>[<span class="variable">i</span>], <span class="variable">y</span>, <span class="function">random</span>(<span class="number">0</span>, <span class="number">15</span>));
+  }
+}</code></pre>
+            </div>
+            
+            <div class="changes">
+                <strong>変更点:</strong>
+                <ul>
+                    <li>x配列を9要素に拡張：<code>[0, 50, 100, 150, 200, 250, 300, 350, 400]</code></li>
+                    <li><code>y = 0</code>を<code>y = 200</code>に変更（中央開始）</li>
+                    <li><code>y = y + 3;</code> <code>y = y + random(-10, 10);</code>に変更（ランダムに上下移動）</li>
+                    <li><code>background(0, 0, 0, 10);</code>をコメントアウト</li>
+                    <li><code>fill(random(0, 255), 200, 200)</code>を全RGB値ランダムに変更</li>
+                    <li>forループの条件を<code>i&lt;10</code>に変更</li>
+                    <li>円のサイズを<code>random(0, 15)</code>に変更</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>ステップ15: アウトライン効果の追加</h2>
+            <div class="timestamp">13分12秒</div>
+            <p>円の輪郭線を強調し、より印象的な視覚効果を作成します。</p>
+            
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="language-label">JavaScript</span>
+                    <button class="copy-btn" onclick="copyCode(this)">コピー</button>
+                </div>
+                <pre><code><span class="keyword">let</span> <span class="variable">x</span> = [<span class="number">100</span>, <span class="number">200</span>, <span class="number">300</span>];
+<span class="keyword">let</span> <span class="variable">y</span> = <span class="number">0</span>;
+
+<span class="keyword">function</span> <span class="function">setup</span>() {
+  <span class="function">createCanvas</span>(<span class="number">400</span>, <span class="number">400</span>);
+}
+
+<span class="keyword">function</span> <span class="function">draw</span>() {
+  <span class="variable">y</span> = <span class="variable">y</span> + <span class="number">3</span>;
+  <span class="keyword">if</span>(<span class="variable">y</span> > <span class="number">400</span>){
+    <span class="variable">y</span> = <span class="number">0</span>;
+  }
+  <span class="function">background</span>(<span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">10</span>);
+  <span class="function">fill</span>(<span class="function">random</span>(<span class="number">0</span>, <span class="number">255</span>), <span class="number">200</span>, <span class="number">200</span>);
+  <span class="function">stroke</span>(<span class="number">255</span>, <span class="number">0</span>, <span class="number">0</span>);
+  <span class="function">strokeWeight</span>(<span class="number">10</span>);
+  <span class="keyword">for</span>(<span class="keyword">let</span> <span class="variable">i</span>=<span class="number">0</span>; <span class="variable">i</span>&lt;<span class="number">3</span>; <span class="variable">i</span>++){
+    <span class="function">circle</span>(<span class="variable">x</span>[<span class="variable">i</span>], <span class="variable">y</span>, <span class="function">random</span>(<span class="number">0</span>, <span class="number">50</span>));
+  }
+}</code></pre>
+            </div>
+            
+            <div class="changes">
+                <strong>変更点:</strong>
+                <ul>
+                    <li>以前の複雑な状態から3列のシンプルな形に戻る</li>
+                    <li><code>stroke(255, 0, 0);</code>を追加：赤色の輪郭線</li>
+                    <li><code>strokeWeight(10);</code>を追加：輪郭線の太さを10に設定</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>ステップ16: 最終形態 - 複雑なマルチカラーアニメーション</h2>
+            <div class="timestamp">13分33秒</div>
+            <p>最も複雑で美しいアニメーションパターンを作成します。</p>
+            
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="language-label">JavaScript</span>
+                    <button class="copy-btn" onclick="copyCode(this)">コピー</button>
+                </div>
+                <pre><code><span class="keyword">let</span> <span class="variable">x</span> = [<span class="number">0</span>, <span class="number">50</span>, <span class="number">100</span>, <span class="number">150</span>, <span class="number">200</span>, <span class="number">250</span>, <span class="number">300</span>, <span class="number">350</span>, <span class="number">400</span>];
+<span class="keyword">let</span> <span class="variable">y</span> = <span class="number">200</span>;
+
+<span class="keyword">function</span> <span class="function">setup</span>() {
+  <span class="function">createCanvas</span>(<span class="number">400</span>, <span class="number">400</span>);
+}
+
+<span class="keyword">function</span> <span class="function">draw</span>() {
+  <span class="variable">y</span> = <span class="variable">y</span> + <span class="function">random</span>(<span class="number">0</span>, <span class="number">400</span>);
+  <span class="keyword">if</span>(<span class="variable">y</span> > <span class="number">400</span>){
+    <span class="variable">y</span> = <span class="number">0</span>;
+  }
+  <span class="function">background</span>(<span class="number">255</span>,<span class="number">10</span>);
+  <span class="function">fill</span>(<span class="function">random</span>(<span class="number">0</span>, <span class="number">255</span>), <span class="function">random</span>(<span class="number">0</span>, <span class="number">255</span>), <span class="function">random</span>(<span class="number">0</span>, <span class="number">255</span>));
+  <span class="function">stroke</span>(<span class="function">random</span>(<span class="number">0</span>, <span class="number">255</span>), <span class="function">random</span>(<span class="number">0</span>, <span class="number">255</span>), <span class="function">random</span>(<span class="number">0</span>, <span class="number">255</span>));
+  <span class="comment">// circle(mouseX, mouseY, random(0, 50));</span>
+  <span class="keyword">for</span>(<span class="keyword">let</span> <span class="variable">i</span>=<span class="number">0</span>; <span class="variable">i</span>&lt;<span class="number">10</span>; <span class="variable">i</span>++){
+    <span class="function">circle</span>(<span class="variable">x</span>[<span class="variable">i</span>], <span class="variable">y</span>, <span class="function">random</span>(<span class="number">0</span>, <span class="number">15</span>));
+  }
+}</code></pre>
+            </div>
+            
+            <div class="changes">
+                <strong>最終変更点:</strong>
+                <ul>
+                    <li><code>y = y + 3;</code>を<code>y = y + random(0, 400);</code>に変更：完全にランダムな垂直移動</li>
+                    <li><code>background(0, 0, 0, 10);</code>を<code>background(255,10);</code>に変更：半透明を利用したフェードアウト</li>
+                    <li>9つの垂直列で、それぞれが異なる色とサイズの円を描画</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>ステップ17: 公式レファレンスとサンプル</h2>
+            <div class="timestamp">14分26秒</div>
+            
+            <div class="links">
+                <a href="https://p5js.org/reference/" target="_blank">p5.js：公式リファレンス</a>
+                <a href="https://editor.p5js.org/p5/sketches/Simulate:_SnowflakeParticleSystem" target="_blank">雪</a>
+                <a href="https://openprocessing.org/discover/#/trending" target="_blank">OpenProcessing</a>
+                <a href="https://x.com/search?q=%23%E3%81%A4%E3%81%B6%E3%82%84%E3%81%8Dprocessing" target="_blank">X検索「つぶやきProcessing」</a>
+            </div>
+        </div>
+
+        <div class="summary">
+            <h2>技術的なポイントまとめ</h2>
+            
+            <h3>座標系の理解</h3>
+            <ul>
+                <li>p5.jsは左上が原点(0,0)</li>
+                <li>右方向がx軸の正方向、下方向がy軸の正方向</li>
+            </ul>
+            
+            <h3>色の指定方法</h3>
+            <ol>
+                <li><strong>グレースケール</strong>: <code>fill(220)</code> - 0（黒）～255（白）</li>
+                <li><strong>RGB</strong>: <code>fill(255, 0, 0)</code> - 赤、緑、青の順</li>
+                <li><strong>RGBA</strong>: <code>fill(255, 0, 0, 128)</code> - 4番目は透明度</li>
+            </ol>
+            
+            <h3>アニメーションの基本原理</h3>
+            <ol>
+                <li><strong>フレームループ</strong>: <code>draw()</code>関数が継続的に実行される</li>
+                <li><strong>状態管理</strong>: 変数を使って前のフレームの状態を保持</li>
+                <li><strong>条件分岐</strong>: <code>if</code>文で境界条件を制御</li>
+                <li><strong>配列とループ</strong>: 複数オブジェクトの効率的な管理</li>
+            </ol>
+            
+            <h3>視覚効果のテクニック</h3>
+            <ol>
+                <li><strong>軌跡効果</strong>: 背景をコメントアウトまたは透明度を調整</li>
+                <li><strong>フェード効果</strong>: 背景のアルファ値を調整</li>
+                <li><strong>ランダム性</strong>: <code>random()</code>関数で予測不可能な動き</li>
+                <li><strong>輪郭線</strong>: <code>stroke()</code>と<code>strokeWeight()</code>で視覚的アクセント</li>
+            </ol>
+        </div>
+        
+        <div class="links">
+            <a href="https://p5js.org/" target="_blank">p5.js公式サイト</a>
+            <a href="https://p5js.org/reference/" target="_blank">p5.jsリファレンス</a>
+            <a href="https://editor.p5js.org/" target="_blank">p5.jsエディタ</a>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">コードをコピーしました！</div>
+
+    <script>
+        function copyCode(button) {
+            const codeBlock = button.closest('.code-container').querySelector('code');
+            const text = codeBlock.textContent;
+            
+            navigator.clipboard.writeText(text).then(function() {
+                button.textContent = 'コピー済み';
+                button.classList.add('copied');
+                showToast();
+                
+                setTimeout(function() {
+                    button.textContent = 'コピー';
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(function(err) {
+                console.error('コピーに失敗しました: ', err);
+            });
+        }
+        
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            
+            setTimeout(function() {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Add hover effect to steps
+        document.querySelectorAll('.step').forEach(step => {
+            step.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px)';
+            });
+            
+            step.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
