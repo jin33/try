@@ -169,6 +169,21 @@
             border-radius: 0;
         }
         
+        /* インライン説明文内のコードスニペット */
+        .explanation code,
+        .changes code,
+        .function-info code {
+            background: #2d3748;
+            color: #63b3ed;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', Consolas, 'Liberation Mono', monospace;
+            font-size: 15px;
+            font-weight: bold;
+            border: 1px solid #4a5568;
+            box-shadow: 0 1px 3px rgba(45, 55, 72, 0.2);
+        }
+        
         /* Syntax highlighting */
         .keyword { color: #f56565; font-weight: bold; }
         .function { color: #63b3ed; }
@@ -178,31 +193,47 @@
         .variable { color: #faf089; }
         
         .explanation {
-            background: #f0f8ff;
+            background: linear-gradient(135deg, #f0f8ff, #e6f3ff);
             padding: 20px;
             border-left: 4px solid #667eea;
             border-radius: 0 10px 10px 0;
             margin: 15px 0;
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.1);
+        }
+        
+        .explanation strong {
+            color: #667eea;
+            font-size: 1.1em;
         }
         
         .changes {
-            background: #fff5f5;
+            background: linear-gradient(135deg, #fff5f5, #fed7d7);
             padding: 20px;
             border-left: 4px solid #f56565;
             border-radius: 0 10px 10px 0;
             margin: 15px 0;
+            box-shadow: 0 3px 10px rgba(245, 101, 101, 0.1);
+        }
+        
+        .changes strong {
+            color: #e53e3e;
+            font-size: 1.1em;
         }
         
         .function-info {
-            background: #f7fafc;
-            padding: 15px;
-            border-radius: 8px;
-            border: 1px solid #e2e8f0;
+            background: linear-gradient(135deg, #f7fafc, #edf2f7);
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #cbd5e0;
             margin: 15px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
         
         .function-info strong {
             color: #667eea;
+            font-size: 1.1em;
+            display: block;
+            margin-bottom: 8px;
         }
         
         ul {
@@ -327,7 +358,7 @@
             </div>
             
             <div class="function-info">
-                <strong>関数:</strong><br>
+                <strong>関数:</strong>
                 <code>createCanvas(たて, よこ)</code><br>
                 <code>background(濃さ)</code> 0-255の数値を設定
             </div>
@@ -362,7 +393,7 @@
             </div>
             
             <div class="function-info">
-                <strong>関数:</strong><br>
+                <strong>関数:</strong>
                 <code>createCanvas(たて, よこ)</code><br>
                 <code>circle(x座標, y座標, 直径)</code>
             </div>
